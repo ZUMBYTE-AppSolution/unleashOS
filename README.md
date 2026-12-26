@@ -21,7 +21,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **Es gibt noch keinen Download.** unleashOS ist in der Konzeptphase. Alle Bilder zeigen ein klickbares Mockup mit Demodaten, kein laufendes System. Die Funktionen auf dieser Seite sind geplant und entstehen Schritt für Schritt.
+> **unleashOS selbst gibt es noch nicht zum Herunterladen.** Es ist in der Konzeptphase. Alle Bilder zeigen ein klickbares Mockup mit Demodaten, kein laufendes System. Die Funktionen auf dieser Seite sind geplant und entstehen Schritt für Schritt. Vorab gibt es eine frühe Testversion des [Bootstick-Managers](#bootstick-manager).
 
 ## Was unleashOS können wird
 
@@ -94,11 +94,24 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 Der Umzug über SSH läuft in der Entwicklungsumgebung: Container mit IP- und MAC-Adressen, Netze, App-Daten, NGINX Proxy Manager und SWAG, WireGuard, Freigaben und Benutzer mit SMB-Passwörtern, Skripte, SSH-Schlüssel und Passwörter. Das geht auch mit einem entfernten Root-Server. Der Stickwechsel ist geplant. Dafür liest der Assistent den alten USB-Stick oder ein Flash-Backup ein und übernimmt auch Plattenzuordnung, Freigaben, Benutzer, VMs und Netzwerk. Er arbeitet zuerst nur lesend, macht einen Testlauf und verändert den alten Stick nicht. [So ist der Umzug geplant](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
+## Bootstick-Manager
+
+Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet vorhandene Sticks und liest die Einstellungen eines Unraid-Servers über SSH ein.
+
+| System | Download | SHA-256 |
+|---|---|---|
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-windows.zip) (5 MB) | `95de5221b7974ab279c85696c9bee62ec8924d6057e31ae9875a7f5ac2538f1d` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-mac.dmg) (10 MB) | `e74d61b07bec4625f2da80193e44051ce6b71e22d3b0a09c0504c3859f1999a5` |
+
+- **Frühe Testversion:** Ein Boot-Image gibt es noch nicht. Die App nimmt bis dahin nur Abbilder an, die auf deinem Rechner liegen. Mit echten USB-Sticks und einem echten Unraid-Server ist sie noch nicht erprobt. Beim Schreiben wird der Stick vollständig gelöscht.
+- **Windows:** ZIP vollständig entpacken und `unleashOS-Bootstick.exe` starten.
+- **macOS:** App in den Ordner „Programme“ ziehen. Sie ist signiert, aber noch nicht von Apple notarisiert. Beim ersten Start blockiert macOS sie deshalb. Danach unter **Systemeinstellungen → Datenschutz & Sicherheit** auf **Dennoch öffnen** klicken.
+
 ## Installation und Updates
 
 | Medium | Zweck | Status |
 |---|---|---|
-| USB-Image (`.img.xz`) | Dauerhaft vom USB-Stick starten | Geplant für 0.1 |
+| USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten | Geplant für 0.1 |
 | ISO (`.iso`) | Installation, VM, Fernwartung | Geplant für 0.1 |
 | Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Geplant für 0.1 |
 
@@ -124,9 +137,9 @@ Termine nennen wir erst, wenn sie belastbar sind. Bis einschließlich 0.8 sind V
 
 ## Häufige Fragen
 
-<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Noch nicht. Über „Watch“ → „Custom“ → „Releases“ benachrichtigt dich GitHub, sobald die erste Version erscheint.</details>
+<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Noch nicht. Den <a href="#bootstick-manager">Bootstick-Manager</a> gibt es als frühe Testversion. Über „Watch“ → „Custom“ → „Releases“ benachrichtigt dich GitHub, sobald die erste Version erscheint.</details>
 
-<details><summary><b>Ist der Quellcode öffentlich?</b></summary><br>Nein. Dieses Repository enthält Releases, Dokumentation und Bilder. Quellcode von enthaltenen Open-Source-Komponenten stellen wir mit jedem Release bereit, soweit deren Lizenzen das verlangen.</details>
+<details><summary><b>Ist der Quellcode öffentlich?</b></summary><br>Nein. Dieses Repository enthält Downloads, Dokumentation und Bilder. Quellcode von enthaltenen Open-Source-Komponenten stellen wir mit jedem Release bereit, soweit deren Lizenzen das verlangen.</details>
 
 <details><summary><b>Ist alles selbst entwickelt?</b></summary><br>Systemimage, Speicher-Engine, Verwaltung, Oberfläche, Cloud, unleashDNS, Firewall-Verwaltung und Migration entwickeln wir selbst. Als Fundament dienen bewährte Open-Source-Projekte wie Linux, KVM, Docker Engine und Samba.</details>
 

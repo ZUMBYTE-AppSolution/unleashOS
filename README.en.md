@@ -6,7 +6,20 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **There is no download yet.** unleashOS is in the concept phase. All images show a clickable mockup with demo data, not a running system. The features below are planned.
+> **unleashOS itself cannot be downloaded yet.** It is in the concept phase. All images show a clickable mockup with demo data, not a running system. The features below are planned. An early test version of the [Boot Stick Manager](#boot-stick-manager) is available.
+
+## Boot Stick Manager
+
+The app for macOS and Windows writes unleashOS to a USB stick, manages existing sticks and reads the settings of an Unraid server over SSH.
+
+| System | Download | SHA-256 |
+|---|---|---|
+| Windows 10 and 11, 64-bit | [**ZIP, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-windows.zip) (5 MB) | `95de5221b7974ab279c85696c9bee62ec8924d6057e31ae9875a7f5ac2538f1d` |
+| macOS 13 or later, Apple and Intel | [**DMG, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-mac.dmg) (10 MB) | `e74d61b07bec4625f2da80193e44051ce6b71e22d3b0a09c0504c3859f1999a5` |
+
+- **Early test version:** there is no boot image yet. Until then the app only accepts images on your computer. It has not been tried with real USB sticks or a real Unraid server yet. Writing erases the whole stick.
+- **Windows:** extract the whole ZIP and start `unleashOS-Bootstick.exe`.
+- **macOS:** drag the app into the Applications folder. It is signed but not yet notarized by Apple, so macOS blocks the first start. Then click **Open Anyway** in **System Settings → Privacy & Security**.
 
 ## Planned features
 
@@ -39,7 +52,7 @@ Every service can be disabled. The interface is available in German and English,
 
 Pre-releases up to 0.8 are for test data only. Updates will come from the public [releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases), without an account or API key.
 
-This repository contains releases, documentation and images, no source code. The [wiki](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki) is currently in German.
+This repository contains downloads, documentation and images, no source code. The [wiki](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki) is currently in German.
 
 unleashOS is an independent project by Zumbyte – AppSolution. Unraid is a trademark of Lime Technology, Inc.
 
