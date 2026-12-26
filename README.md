@@ -101,11 +101,11 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 | System | Download | SHA-256 |
 |---|---|---|
 | Windows 10 und 11, 64 Bit | [**ZIP, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-windows.zip) (5 MB) | `95de5221b7974ab279c85696c9bee62ec8924d6057e31ae9875a7f5ac2538f1d` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-mac.dmg) (10 MB) | `e74d61b07bec4625f2da80193e44051ce6b71e22d3b0a09c0504c3859f1999a5` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-mac.dmg) (10 MB) | `58f458a7d5f8f6943eae229657d83d7fda634f2d95260ca3d213ef775d9ff663` |
 
 - **Frühe Testversion:** Ein Boot-Image gibt es noch nicht. Die App nimmt bis dahin nur Abbilder an, die auf deinem Rechner liegen. Mit echten USB-Sticks und einem echten Unraid-Server ist sie noch nicht erprobt. Beim Schreiben wird der Stick vollständig gelöscht.
 - **Windows:** ZIP vollständig entpacken und `unleashOS-Bootstick.exe` starten.
-- **macOS:** App in den Ordner „Programme“ ziehen. Sie ist signiert, aber noch nicht von Apple notarisiert. Beim ersten Start blockiert macOS sie deshalb. Danach unter **Systemeinstellungen → Datenschutz & Sicherheit** auf **Dennoch öffnen** klicken.
+- **macOS:** App in den Ordner „Programme“ ziehen und starten. Sie ist signiert und von Apple notarisiert.
 
 ## Installation und Updates
 
