@@ -90,7 +90,9 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 ![Migrationsassistent mit erkannten Platten, Freigaben und Containern](assets/screenshots/migration.png)
 
-Der geplante Assistent liest den alten USB-Stick oder ein Flash-Backup ein und übernimmt Plattenzuordnung, Freigaben, Benutzer, Container, VMs und Netzwerk. Er arbeitet zuerst nur lesend, macht einen Testlauf und verändert den alten Stick nicht. [So ist der Umzug geplant](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
+**Zwei Wege:** über SSH auf einen neuen Server oder im selben Gerät durch Tausch des USB-Sticks.
+
+Der Umzug über SSH läuft in der Entwicklungsumgebung: Container mit IP- und MAC-Adressen, Netze, App-Daten, NGINX Proxy Manager und SWAG, WireGuard, Skripte, SSH-Schlüssel und Passwörter. Der Stickwechsel ist geplant. Dafür liest der Assistent den alten USB-Stick oder ein Flash-Backup ein und übernimmt auch Plattenzuordnung, Freigaben, Benutzer, VMs und Netzwerk. Er arbeitet zuerst nur lesend, macht einen Testlauf und verändert den alten Stick nicht. [So ist der Umzug geplant](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
 ## Installation und Updates
 
