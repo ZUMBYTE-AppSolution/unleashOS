@@ -34,7 +34,7 @@
 | **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, WireGuard |
 | **Firewall** | Zonen, Regeln, Portweiterleitung, Sperrlisten, Angriffserkennung und Live-Protokoll |
 | **Eigene Cloud** | Dateien, Links, Kalender, Kontakte und Fotos direkt auf deinen Freigaben |
-| **unleashDNS** | Eigener Reverse Proxy mit automatischen Zertifikaten und lokalem DNS. Importiert NGINX-Konfigurationen |
+| **unleashDNS** | Eigener Webserver und Reverse Proxy im Aufbau von NGINX: Lastverteilung, TCP/UDP-Streams, Zugriffslisten, Zertifikate und lokales DNS. Liest vorhandene NGINX-Konfigurationen |
 | **Router** | Portfreigaben direkt anlegen: FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik sowie UPnP und PCP |
 | **API und Smarthome** | REST, MQTT, Prometheus und Webhooks mit eigenen API-Schlüsseln |
 | **Support** | Tickets direkt aus der Oberfläche an Zumbyte senden, Antworten und Anhänge an derselben Stelle |

@@ -18,7 +18,7 @@
 | **Virtual machines** | KVM with CPU pinning, GPU and USB passthrough, snapshots, screen in the browser |
 | **Network** | Bonding, bridges, VLANs, macvlan, ipvlan, NAT, WireGuard |
 | **Firewall** | Zones, rules, port forwarding, blocklists, intrusion detection, live log |
-| **unleashDNS** | Built-in reverse proxy with automatic certificates and local DNS. Imports NGINX configurations |
+| **unleashDNS** | Built-in web server and reverse proxy structured like NGINX: load balancing, TCP/UDP streams, access lists, certificates and local DNS. Reads existing NGINX configurations |
 | **Router** | Creates port forwards on FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik, or via UPnP and PCP |
 | **Cloud** | Files, links, calendar, contacts and photos on your own shares |
 | **API and smart home** | REST, MQTT, Prometheus and webhooks with dedicated API keys |
