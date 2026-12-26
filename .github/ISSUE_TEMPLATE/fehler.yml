@@ -1,0 +1,15 @@
+name: Fehler
+description: Etwas funktioniert nicht wie erwartet
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: {label: Version, description: Zu finden unter „Updates“}
+    validations: {required: true}
+  - type: textarea
+    id: schritte
+    attributes: {label: Was ist passiert und wie lässt es sich nachstellen?}
+    validations: {required: true}
+  - type: textarea
+    id: hardware
+    attributes: {label: Hardware, description: Mainboard, Prozessor, Controller. Bitte keine Seriennummern oder Passwörter.}

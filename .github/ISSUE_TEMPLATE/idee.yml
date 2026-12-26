@@ -1,0 +1,11 @@
+name: Idee
+description: Eine Funktion oder Verbesserung vorschlagen
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ziel
+    attributes: {label: Was möchtest du erreichen?}
+    validations: {required: true}
+  - type: textarea
+    id: heute
+    attributes: {label: Wie löst du das heute?}
