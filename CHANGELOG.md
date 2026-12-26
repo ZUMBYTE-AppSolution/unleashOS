@@ -5,7 +5,8 @@
 - Systemplan für Speicher, Container, VMs, Netzwerk und Firewall
 - Klickbares Mockup mit Demodaten in Hell und Dunkel
 - Startauswahl für Konsole und GUI, Installer
-- Umzug von Unraid über SSH, läuft in der Entwicklungsumgebung: Container mit IP und MAC, Netze, Daten, NGINX, WireGuard, Skripte, SSH-Schlüssel und Passwörter
+- Umzug von Unraid über SSH, läuft in der Entwicklungsumgebung: Container mit IP und MAC, Netze, Daten, NGINX, WireGuard, Freigaben, Benutzer mit SMB-Passwörtern, Skripte, SSH-Schlüssel und Passwörter
+- Freigaben über SMB mit Benutzern und Rechten laufen in der Entwicklungsumgebung
 - Docker, App-Store, WireGuard und eigene Skripte laufen in der Entwicklungsumgebung mit echten Diensten
 - unleashDNS: eigener Webserver und Reverse Proxy im Aufbau von NGINX, mit lokalem DNS und Import. Der Dienst läuft in der Entwicklungsumgebung und nimmt echte Anfragen an
 - Router-Anbindung für Portfreigaben, zum Beispiel FRITZ!Box

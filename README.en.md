@@ -23,7 +23,7 @@
 | **Cloud** | Files, links, calendar, contacts and photos on your own shares |
 | **API and smart home** | REST, MQTT, Prometheus and webhooks with dedicated API keys |
 | **Support** | Send tickets to Zumbyte from the interface, with replies and attachments in the same place |
-| **Unraid migration** | Over SSH to a new server (works in development: containers with IP and MAC, data, NGINX, WireGuard, scripts, credentials) or by swapping the USB stick (planned) |
+| **Unraid migration** | Over SSH to a new server (works in development: containers with IP and MAC, data, NGINX, WireGuard, shares and users with SMB passwords, scripts, credentials) or by swapping the USB stick (planned) |
 
 Every service can be disabled. The interface is available in German and English, light and dark.
 
