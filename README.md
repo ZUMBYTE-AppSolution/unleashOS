@@ -37,6 +37,7 @@
 | **unleashDNS** | Eigener Reverse Proxy mit automatischen Zertifikaten und lokalem DNS. Importiert NGINX-Konfigurationen |
 | **Router** | Portfreigaben direkt anlegen: FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik sowie UPnP und PCP |
 | **API und Smarthome** | REST, MQTT, Prometheus und Webhooks mit eigenen API-Schlüsseln |
+| **Support** | Tickets direkt aus der Oberfläche an Zumbyte senden, Antworten und Anhänge an derselben Stelle |
 | **Plugins und Quellen** | Erweiterungen und App-Kataloge aus GitHub und anderen Repositories |
 
 Die Oberfläche gibt es auf Deutsch und Englisch, hell und dunkel. Nicht benötigte Dienste lassen sich einzeln abschalten. Sie belegen dann weder Arbeitsspeicher noch Ports.

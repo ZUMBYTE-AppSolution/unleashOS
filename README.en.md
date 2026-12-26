@@ -22,6 +22,7 @@
 | **Router** | Creates port forwards on FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik, or via UPnP and PCP |
 | **Cloud** | Files, links, calendar, contacts and photos on your own shares |
 | **API and smart home** | REST, MQTT, Prometheus and webhooks with dedicated API keys |
+| **Support** | Send tickets to Zumbyte from the interface, with replies and attachments in the same place |
 | **Unraid migration** | Wizard for disks, shares, users, containers, VMs and network |
 
 Every service can be disabled. The interface is available in German and English, light and dark.
