@@ -9,10 +9,10 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Konzept" src="https://img.shields.io/badge/Status-Konzept-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.0 in Prüfung" src="https://img.shields.io/badge/Status-Beta%200.1.0%20in%20Pr%C3%BCfung-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
-<img alt="Start von USB und ISO geplant" src="https://img.shields.io/badge/Start-USB%20%C2%B7%20ISO%20(geplant)-29282e?style=flat-square">
-<img alt="Updates: GitHub Releases" src="https://img.shields.io/badge/Updates-GitHub%20Releases%20(geplant)-29282e?style=flat-square">
+<img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
+<img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
 </p>
 
 <picture>
@@ -21,14 +21,14 @@
 </picture>
 
 > [!IMPORTANT]
-> **unleashOS selbst gibt es noch nicht zum Herunterladen.** Es ist in der Konzeptphase. Alle Bilder zeigen ein klickbares Mockup mit Demodaten, kein laufendes System. Die Funktionen auf dieser Seite sind geplant und entstehen Schritt für Schritt. Vorab gibt es eine frühe Testversion des [Bootstick-Managers](#bootstick-manager).
+> **Die erste Beta 0.1.0 ist noch nicht erschienen, sie wird gerade abschließend geprüft.** Der Bootstick-Manager steht schon bereit und zeigt die Beta an, sobald sie veröffentlicht ist. Geprüft wird in virtuellen Maschinen, auf echter Hardware noch nicht. Die Bilder zeigen die Oberfläche mit Demodaten.
 
-## Was unleashOS können wird
+## Umfang
 
 | Bereich | Umfang |
 |---|---|
-| **Speicher** | Platten verschiedener Größe in einem Array, wahlweise ohne, mit einfacher oder doppelter Parität. SSD-Pools, Mover, SMART |
-| **Dateidienste** | SMB, NFS, SFTP, FTP/FTPS, WebDAV und rsync mit gemeinsamen Benutzern und Rechten |
+| **Speicher** | Platten verschiedener Größe in einem Array, wahlweise ohne, mit einfacher oder doppelter Parität. SSD-Pools, Mover, SMART. Externe USB-Platten außerhalb des Arrays |
+| **Dateidienste** | SMB, NFS und WebDAV mit gemeinsamen Benutzern und Rechten. SFTP, FTP und rsync sind geplant |
 | **Docker** | Container und Compose verwalten, Vorlagen, Updates mit Rückfall, Docker Hub, GHCR und eigene Registries |
 | **Virtuelle Maschinen** | KVM mit Vorlagen, CPU-Zuordnung, GPU- und USB-Durchreichung, Snapshots und Bildschirm im Browser |
 | **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, WireGuard |
@@ -92,7 +92,9 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 **Zwei Wege:** über SSH auf einen neuen Server oder im selben Gerät durch Tausch des USB-Sticks.
 
-Der Umzug über SSH läuft in der Entwicklungsumgebung: Container mit IP- und MAC-Adressen, Netze, App-Daten, NGINX Proxy Manager und SWAG, WireGuard, Freigaben und Benutzer mit SMB-Passwörtern, Skripte, SSH-Schlüssel und Passwörter. Das geht auch mit einem entfernten Root-Server. Der Stickwechsel ist geplant. Dafür liest der Assistent den alten USB-Stick oder ein Flash-Backup ein und übernimmt auch Plattenzuordnung, Freigaben, Benutzer, VMs und Netzwerk. Er arbeitet zuerst nur lesend, macht einen Testlauf und verändert den alten Stick nicht. [So ist der Umzug geplant](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
+Über SSH kommen mit: Container mit IP- und MAC-Adressen, Netze, App-Daten, NGINX Proxy Manager und SWAG, WireGuard, Freigaben und Benutzer mit SMB-Passwörtern, Skripte, SSH-Schlüssel und Passwörter. Das geht auch mit einem entfernten Root-Server.
+
+Der Stickwechsel ist mit einem nachgestellten Unraid-Server geprüft: Ein Skript oder der Bootstick-Manager erstellt direkt auf Unraid den neuen Stick. Danach Server ausschalten, Stick tauschen, einschalten. Array und Pools, Adressen, Container, VMs, NGINX, WireGuard, Freigaben und Benutzer kommen ohne Kopieren mit, die Daten bleiben auf ihren Platten und der alte Stick unverändert. USB-Platten aus Unassigned Devices behalten Namen und Pfad. Erst wenn du den Testlauf bestätigst, gilt der Wechsel als endgültig. Der Test mit echter Hardware steht noch aus. [So läuft der Umzug](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
 ## Bootstick-Manager
 
@@ -100,10 +102,11 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 und 11, 64 Bit | [**ZIP, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-windows.zip) (5 MB) | `95de5221b7974ab279c85696c9bee62ec8924d6057e31ae9875a7f5ac2538f1d` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.2.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.2.0-mac.dmg) (10 MB) | `58f458a7d5f8f6943eae229657d83d7fda634f2d95260ca3d213ef775d9ff663` |
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.0-windows.zip) (8 MB) | `c679b37be23b3e95e4af90f59b07294ae95126ba30bbc419806185222635e566` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.3.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.0-mac.dmg) (17 MB) | `2beef2f8e32c5002b9f3c21e3f03f54d97b5b70a664c53349562418945552830` |
 
-- **Frühe Testversion:** Ein Boot-Image gibt es noch nicht. Die App nimmt bis dahin nur Abbilder an, die auf deinem Rechner liegen. Mit echten USB-Sticks und einem echten Unraid-Server ist sie noch nicht erprobt. Beim Schreiben wird der Stick vollständig gelöscht.
+- **Ablauf:** Version laden, Stick wählen, schreiben. Beim Schreiben wird der Stick vollständig gelöscht.
+- **ZFS:** Für Platten und Pools mit ZFS lädst du das ZFS-Paket mit einem eigenen Knopf dazu. OpenZFS steht unter der Lizenz CDDL.
 - **Windows:** ZIP vollständig entpacken und `unleashOS-Bootstick.exe` starten.
 - **macOS:** App in den Ordner „Programme“ ziehen und starten. Sie ist signiert und von Apple notarisiert.
 
@@ -111,35 +114,33 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | Medium | Zweck | Status |
 |---|---|---|
-| USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten | Geplant für 0.1 |
-| ISO (`.iso`) | Installation, VM, Fernwartung | Geplant für 0.1 |
-| Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Geplant für 0.1 |
+| USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten oder von dort installieren | Folgt mit 0.1.0 |
+| ISO (`.iso`) | Installation, VM, Fernwartung | Geplant |
+| Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Folgt mit 0.1.0 |
+| ZFS-Paket (`.zfs.sfs`) | Zusatz für Server mit ZFS | Folgt mit 0.1.0 |
 
-Updates kommen aus den öffentlichen [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Dafür sind weder GitHub-Konto noch API-Schlüssel nötig. Jedes Paket wird signiert. Das neue System landet in einem zweiten Bereich; startet es nicht richtig, kehrt der Server zur vorherigen Version zurück.
+Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolution/unleashos`, ohne GitHub-Konto und ohne Token. Dieselben Dateien liegen ab der Beta zum Laden von Hand unter [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Jede Datei wird mit ihrer Prüfsumme verglichen. Das neue System landet in einem zweiten Bereich; startet es nicht richtig, kehrt der Server zur vorherigen Version zurück.
 
 ## Status
 
-| Version | Inhalt | Stand |
-|---|---|---|
-| Konzept | Systemplan und klickbares Mockup | ✅ Fertig |
-| 0.1 | Start von USB und ISO, Konsole, GUI, Prototyp der Parität | ⏳ Als Nächstes |
-| 0.2 | Array ohne, mit einfacher und doppelter Parität | Geplant |
-| 0.3 | Pools, Freigaben, Mover, alle Dateidienste | Geplant |
-| 0.4 | Docker, App-Store, Container-Updates | Geplant |
-| 0.5 | Virtuelle Maschinen | Geplant |
-| 0.6 | Netzwerk, Firewall, VPN, unleashDNS, Router-Anbindung | Geplant |
-| 0.7 | Plugins, API, Smarthome, Sicherungen, USV | Geplant |
-| 0.8 | Eigene Cloud, Umzug von Unraid | Geplant |
-| 0.9 | Öffentliche Beta | Geplant |
-| 1.0 | Erste stabile Ausgabe | Geplant |
+| Bereich | Stand in 0.1.0 |
+|---|---|
+| Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
+| Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |
+| SMB, NFS, Cloud, Sicherungen | Enthalten |
+| Docker, App-Store, virtuelle Maschinen | Enthalten |
+| Netzwerk, Firewall, WireGuard, unleashDNS, Router | Enthalten |
+| Umzug von Unraid über SSH und durch Stickwechsel | Enthalten, mit nachgestelltem Unraid geprüft |
+| API, Smarthome, Plugins, Support | Enthalten |
+| SFTP, FTP, rsync, USV, ISO, Secure Boot | Geplant |
 
-Termine nennen wir erst, wenn sie belastbar sind. Bis einschließlich 0.8 sind Vorabversionen nur für Testdaten gedacht.
+Termine nennen wir erst, wenn sie belastbar sind.
 
 ## Häufige Fragen
 
-<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Noch nicht. Den <a href="#bootstick-manager">Bootstick-Manager</a> gibt es als frühe Testversion. Über „Watch“ → „Custom“ → „Releases“ benachrichtigt dich GitHub, sobald die erste Version erscheint.</details>
+<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Sobald die Beta 0.1.0 erschienen ist. Dann erstellst du mit dem <a href="#bootstick-manager">Bootstick-Manager</a> einen Stick und startest einen Rechner davon. Nimm dafür zuerst ein Gerät ohne wichtige Daten.</details>
 
-<details><summary><b>Ist der Quellcode öffentlich?</b></summary><br>Nein. Dieses Repository enthält Downloads, Dokumentation und Bilder. Quellcode von enthaltenen Open-Source-Komponenten stellen wir mit jedem Release bereit, soweit deren Lizenzen das verlangen.</details>
+<details><summary><b>Ist der Quellcode öffentlich?</b></summary><br>Nein. Dieses Repository enthält Downloads, Dokumentation und Bilder. Die Open-Source-Pakete stammen unverändert aus Alpine Linux. Jedes Release nennt in einer Liste Version, Lizenz und den genauen Stand ihrer Quellen.</details>
 
 <details><summary><b>Ist alles selbst entwickelt?</b></summary><br>Systemimage, Speicher-Engine, Verwaltung, Oberfläche, Cloud, unleashDNS, Firewall-Verwaltung und Migration entwickeln wir selbst. Als Fundament dienen bewährte Open-Source-Projekte wie Linux, KVM, Docker Engine und Samba.</details>
 
