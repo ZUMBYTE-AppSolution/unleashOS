@@ -6,7 +6,7 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **The first beta, 0.1.0, is not out yet and is going through final testing.** The Boot Stick Manager is already available and lists the beta once it is released. Testing takes place in virtual machines, not on real hardware yet. The images show the interface with demo data.
+> **Version 0.1.0 is a beta and the first release.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
 
 ## Boot Stick Manager
 
@@ -53,7 +53,7 @@ Every service can be disabled. The interface is available in German and English,
 | API, smart home, plugins, support | Included |
 | SFTP, FTP, rsync, UPS, ISO, Secure Boot | Planned |
 
-The server downloads updates from the public package `ghcr.io/zumbyte-appsolution/unleashos`, without an account or token. From the beta on, the same files are available under [releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Every file is compared with its checksum.
+The server downloads updates from the public package `ghcr.io/zumbyte-appsolution/unleashos`, without an account or token. The same files are available under [releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Every file is compared with its checksum.
 
 This repository contains downloads, documentation and images, no source code. The [wiki](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki) is currently in German.
 

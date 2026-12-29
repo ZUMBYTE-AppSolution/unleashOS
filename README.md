@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.0 in Prüfung" src="https://img.shields.io/badge/Status-Beta%200.1.0%20in%20Pr%C3%BCfung-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.0" src="https://img.shields.io/badge/Status-Beta%200.1.0-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,7 +21,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **Die erste Beta 0.1.0 ist noch nicht erschienen, sie wird gerade abschließend geprüft.** Der Bootstick-Manager steht schon bereit und zeigt die Beta an, sobald sie veröffentlicht ist. Geprüft wird in virtuellen Maschinen, auf echter Hardware noch nicht. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.0 ist eine Beta und die erste Veröffentlichung.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
 
 ## Umfang
 
@@ -114,12 +114,12 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | Medium | Zweck | Status |
 |---|---|---|
-| USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten oder von dort installieren | Folgt mit 0.1.0 |
+| USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten oder von dort installieren | Beta |
 | ISO (`.iso`) | Installation, VM, Fernwartung | Geplant |
-| Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Folgt mit 0.1.0 |
-| ZFS-Paket (`.zfs.sfs`) | Zusatz für Server mit ZFS | Folgt mit 0.1.0 |
+| Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Beta |
+| ZFS-Paket (`.zfs.sfs`) | Zusatz für Server mit ZFS | Beta |
 
-Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolution/unleashos`, ohne GitHub-Konto und ohne Token. Dieselben Dateien liegen ab der Beta zum Laden von Hand unter [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Jede Datei wird mit ihrer Prüfsumme verglichen. Das neue System landet in einem zweiten Bereich; startet es nicht richtig, kehrt der Server zur vorherigen Version zurück.
+Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolution/unleashos`, ohne GitHub-Konto und ohne Token. Dieselben Dateien liegen zum Laden von Hand unter [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Jede Datei wird mit ihrer Prüfsumme verglichen. Das neue System landet in einem zweiten Bereich; startet es nicht richtig, kehrt der Server zur vorherigen Version zurück.
 
 ## Status
 
@@ -138,7 +138,7 @@ Termine nennen wir erst, wenn sie belastbar sind.
 
 ## Häufige Fragen
 
-<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Sobald die Beta 0.1.0 erschienen ist. Dann erstellst du mit dem <a href="#bootstick-manager">Bootstick-Manager</a> einen Stick und startest einen Rechner davon. Nimm dafür zuerst ein Gerät ohne wichtige Daten.</details>
+<details><summary><b>Kann ich unleashOS schon ausprobieren?</b></summary><br>Ja, als Beta. Erstelle mit dem <a href="#bootstick-manager">Bootstick-Manager</a> einen Stick und starte einen Rechner davon. Nimm dafür zuerst ein Gerät ohne wichtige Daten.</details>
 
 <details><summary><b>Ist der Quellcode öffentlich?</b></summary><br>Nein. Dieses Repository enthält Downloads, Dokumentation und Bilder. Die Open-Source-Pakete stammen unverändert aus Alpine Linux. Jedes Release nennt in einer Liste Version, Lizenz und den genauen Stand ihrer Quellen.</details>
 

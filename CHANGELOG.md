@@ -1,5 +1,19 @@
 # Änderungen
 
+## 0.1.0 Beta · 30. Dezember 2026
+
+Erste Veröffentlichung.
+
+- Start vom USB-Stick mit Konsole oder GUI, Installation auf eine Platte, Partitionsmanager
+- Array mit bis zu zwei Paritätsplatten, Pools, Mover, externe USB-Platten unter `/mnt/disks`
+- Freigaben über SMB und NFS, eigene Cloud, verschlüsselte Sicherungen
+- Docker mit App-Store, virtuelle Maschinen, Netzwerk, Firewall, WireGuard, unleashDNS
+- Umzug von Unraid über SSH oder durch Stickwechsel, mit Testlauf und Rückweg. USB-Platten aus Unassigned Devices kommen mit
+- ZFS als eigenes Paket, das der Bootstick-Manager auf Knopfdruck lädt
+- Updates ohne Konto und ohne Token von ghcr.io, mit Rückfall auf die vorherige Version
+
+In virtuellen Maschinen geprüft, auf echter Hardware noch nicht.
+
 ## Konzept · 26. Dezember 2026
 
 - Systemplan für Speicher, Container, VMs, Netzwerk und Firewall
@@ -7,6 +21,7 @@
 - Startauswahl für Konsole und GUI, Installer
 - Umzug von Unraid über SSH, läuft in der Entwicklungsumgebung: Container mit IP und MAC, Netze, Daten, NGINX, WireGuard, Freigaben, Benutzer mit SMB-Passwörtern, Skripte, SSH-Schlüssel und Passwörter
 - Freigaben über SMB mit Benutzern und Rechten laufen in der Entwicklungsumgebung
+- Freigaben über NFS (NFSv4, auf Wunsch NFSv3) mit Regeln je Gerät laufen in der Entwicklungsumgebung, auch die Übernahme der Regeln von Unraid
 - Docker, App-Store, WireGuard und eigene Skripte laufen in der Entwicklungsumgebung mit echten Diensten
 - unleashDNS: eigener Webserver und Reverse Proxy im Aufbau von NGINX, mit lokalem DNS und Import. Der Dienst läuft in der Entwicklungsumgebung und nimmt echte Anfragen an
 - Router-Anbindung für Portfreigaben, zum Beispiel FRITZ!Box
@@ -14,8 +29,6 @@
 - Eigene Cloud mit Portal, Dateimanager, Kalender, Kontakten, Fotos und Übernahme aus Nextcloud läuft in der Entwicklungsumgebung
 - Verschlüsselte Sicherungen von Ordnern, Containern, virtuellen Maschinen und Einstellungen laufen in der Entwicklungsumgebung
 - Plugins laufen signiert und abgeschottet in der Entwicklungsumgebung
-- Abschaltbare Integrationen, geplant sind außerdem NFS, SFTP, FTP/FTPS und rsync
+- Abschaltbare Integrationen, geplant sind außerdem SFTP, FTP/FTPS und rsync
 - Support-Tickets an Zumbyte direkt aus der Oberfläche
 - API mit eigenen Schlüsseln, MQTT, Prometheus und Webhooks läuft in der Entwicklungsumgebung
-
-Es gibt noch kein installierbares Image.
