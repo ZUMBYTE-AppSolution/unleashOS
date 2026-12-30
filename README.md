@@ -102,8 +102,8 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.0-windows.zip) (8 MB) | `c679b37be23b3e95e4af90f59b07294ae95126ba30bbc419806185222635e566` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.3.0**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.0-mac.dmg) (17 MB) | `2beef2f8e32c5002b9f3c21e3f03f54d97b5b70a664c53349562418945552830` |
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-windows.zip) (8 MB) | `c5b9467fac17dd023024ed901782febc0bb99c8709e8dabec211c6a6ea011467` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-mac.dmg) (17 MB) | `e5b54b64368d1d41eaa7b916ac957b9b396c68318d964c591834d690612b8dbc` |
 
 - **Ablauf:** Version laden, Stick wählen, schreiben. Beim Schreiben wird der Stick vollständig gelöscht.
 - **ZFS:** Für Platten und Pools mit ZFS lädst du das ZFS-Paket mit einem eigenen Knopf dazu. OpenZFS steht unter der Lizenz CDDL.

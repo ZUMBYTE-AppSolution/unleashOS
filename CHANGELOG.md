@@ -1,5 +1,11 @@
 # Änderungen
 
+## Bootstick-Manager 0.3.1 · 30. Dezember 2026
+
+- Das Umzugspaket nimmt den Schlüssel verschlüsselter Platten mit, wenn Unraid ihn noch kennt
+- Verschlüsselte USB-Platten aus Unassigned Devices kommen beim Umzug mit
+- Versionen aus dem Netz werden nur noch mit gültiger Unterschrift geladen, also ab 0.1.1
+
 ## 0.1.1 Beta · 30. Dezember 2026
 
 Verschlüsselte Platten mit LUKS, demselben Verfahren wie bei Unraid.
