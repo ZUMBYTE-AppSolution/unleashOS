@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.2 Beta · 30. Dezember 2026
+
+- Platten in USB-Gehäusen werden als Teil von Array und Pools wiedererkannt. unleashOS liest ihre Kennung jetzt wie Unraid von der Platte im Gehäuse
+- Online-Updates werden ab dieser Version nur noch mit gültiger Unterschrift angenommen
+
 ## Bootstick-Manager 0.3.1 · 30. Dezember 2026
 
 - Das Umzugspaket nimmt den Schlüssel verschlüsselter Platten mit, wenn Unraid ihn noch kennt

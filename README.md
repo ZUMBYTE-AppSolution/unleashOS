@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.1" src="https://img.shields.io/badge/Status-Beta%200.1.1-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.2" src="https://img.shields.io/badge/Status-Beta%200.1.2-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,7 +21,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **Version 0.1.1 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.2 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
 
 ## Umfang
 
@@ -123,7 +123,7 @@ Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolutio
 
 ## Status
 
-| Bereich | Stand in 0.1.1 |
+| Bereich | Stand in 0.1.2 |
 |---|---|
 | Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
 | Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |

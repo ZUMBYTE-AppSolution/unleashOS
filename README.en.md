@@ -6,7 +6,7 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **Version 0.1.1 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+> **Version 0.1.2 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
 
 ## Boot Stick Manager
 
@@ -43,7 +43,7 @@ Every service can be disabled. The interface is available in German and English,
 
 ## Status
 
-| Area | State in 0.1.1 |
+| Area | State in 0.1.2 |
 |---|---|
 | Boot from USB, console, GUI, installation, updates with fallback | Included, tested in VMs |
 | Array with no, single and double parity, pools, mover, external disks | Included, tested in VMs |
