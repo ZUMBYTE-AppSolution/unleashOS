@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.1 Beta · 30. Dezember 2026
+
+Verschlüsselte Platten mit LUKS, demselben Verfahren wie bei Unraid.
+
+- Array, Pools und externe Platten, die Unraid verschlüsselt hat, laufen mit ihrem Passwort oder ihrer Schlüsseldatei weiter, auch ZFS auf LUKS
+- Beim Umzug kommt der Schlüssel im verschlüsselten Umzugspaket mit. Fehlt er dort, fragt unleashOS danach
+- Neue Platten, Pools und Partitionen lassen sich verschlüsseln, das Passwort von Array und Pools lässt sich ändern
+- Nach dem Hochfahren wartet der Speicher auf das Passwort. Auf Wunsch merkt es sich der Server
+
+In virtuellen Maschinen geprüft, auf echter Hardware noch nicht.
+
 ## 0.1.0 Beta · 30. Dezember 2026
 
 Erste Veröffentlichung.
