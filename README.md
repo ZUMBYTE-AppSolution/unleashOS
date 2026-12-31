@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.3" src="https://img.shields.io/badge/Status-Beta%200.1.3-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.4" src="https://img.shields.io/badge/Status-Beta%200.1.4-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,7 +21,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **Version 0.1.3 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.4 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
 
 ## Umfang
 
@@ -96,7 +96,9 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 Der Stickwechsel ist mit einem nachgestellten Unraid-Server geprüft: Ein Skript oder der Bootstick-Manager erstellt direkt auf Unraid den neuen Stick. Danach Server ausschalten, Stick tauschen, einschalten. Array und Pools, Adressen, Container, VMs, NGINX, WireGuard, Freigaben und Benutzer kommen ohne Kopieren mit, die Daten bleiben auf ihren Platten und der alte Stick unverändert. USB-Platten aus Unassigned Devices behalten Namen und Pfad. Erst wenn du den Testlauf bestätigst, gilt der Wechsel als endgültig. Der Test mit echter Hardware steht noch aus. [So läuft der Umzug](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
-**Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.2 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
+**Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.3 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
+
+**VMs mit Snapshots** – Fahre die VMs vor dem Einlesen herunter. Beim Stickwechsel kann die aktive QCOW2-Kette an ihrem Ort bleiben. Die Grundlagen müssen vollständig sein. Ältere Wiederherstellungspunkte verwaltest du weiterhin in Unraid. QEMU 11 unterstützt den Maschinentyp `pc-q35-10.2`.
 
 ## Bootstick-Manager
 
@@ -104,8 +106,8 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-windows.zip) (8 MB) | `63e92c390a8fc220658aeddc81392b30ee9344ba9074c438fe17c77fae81516f` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-mac.dmg) (17 MB) | `b051455b7b98e9377c26648a23b0c664951cbd88070f728780675d32af8f3808` |
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-windows.zip) (8 MB) | `f48295b7e10ff66d93dcb463d79ecbd3c7f61b673ff1aa0fdc72aeb49f6c9b15` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-mac.dmg) (17 MB) | `457ac648c87d7fa7f3290c7bfaf6af1beaf83b80769540f2910658d4472dfaec` |
 
 - **Ablauf:** Version laden, Stick wählen, schreiben. Beim Schreiben wird der Stick vollständig gelöscht.
 - **ZFS:** Für Platten und Pools mit ZFS lädst du das ZFS-Paket mit einem eigenen Knopf dazu. OpenZFS steht unter der Lizenz CDDL.
@@ -125,7 +127,7 @@ Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolutio
 
 ## Status
 
-| Bereich | Stand in 0.1.3 |
+| Bereich | Stand in 0.1.4 |
 |---|---|
 | Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
 | Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |

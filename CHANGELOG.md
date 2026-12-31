@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.4 Beta · 31. Dezember 2026
+
+- VMs mit externen QCOW2-Snapshots behalten die aktive Datei und ihre Grundlagen. Beim Stickwechsel entfällt das Zusammenführen auf Unraid. Vor der Übernahme prüft unleashOS die Kette erneut
+- Alpine Linux 3.24 mit QEMU 11 unterstützt den Maschinentyp `pc-q35-10.2`. Bei fehlenden Versionen bevorzugt unleashOS einen festen Typ derselben Familie. Den Hinweis zur Windows-Aktivierung erhalten nur Windows-Gäste
+- Für den Umzug mit Snapshots die VM ausschalten und mit dem neuen Manager ein frisches Paket erstellen
+
+## Bootstick-Manager 0.3.3 · 31. Dezember 2026
+
+- Beim Einlesen werden absolute und relative Verweise der aktiven Snapshot-Kette erfasst. Hinweise zeigen, ob die Grundlagen vollständig sind
+- Die Verwaltung alter Wiederherstellungspunkte und alternative Zweige bleiben auf Unraid
+
 ## 0.1.3 Beta · 31. Dezember 2026
 
 - Beim ersten Start prüft und lädt unleashOS die lokal abgelegten Docker-Images anhand ihrer Prüfsummen und Image-IDs. Bei einem fehlenden oder beschädigten Archiv bleibt der betroffene Container aus
