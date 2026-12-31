@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.2" src="https://img.shields.io/badge/Status-Beta%200.1.2-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.3" src="https://img.shields.io/badge/Status-Beta%200.1.3-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,7 +21,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **Version 0.1.2 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.3 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
 
 ## Umfang
 
@@ -96,14 +96,16 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 Der Stickwechsel ist mit einem nachgestellten Unraid-Server geprüft: Ein Skript oder der Bootstick-Manager erstellt direkt auf Unraid den neuen Stick. Danach Server ausschalten, Stick tauschen, einschalten. Array und Pools, Adressen, Container, VMs, NGINX, WireGuard, Freigaben und Benutzer kommen ohne Kopieren mit, die Daten bleiben auf ihren Platten und der alte Stick unverändert. USB-Platten aus Unassigned Devices behalten Namen und Pfad. Erst wenn du den Testlauf bestätigst, gilt der Wechsel als endgültig. Der Test mit echter Hardware steht noch aus. [So läuft der Umzug](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
+**Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.2 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
+
 ## Bootstick-Manager
 
 Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet vorhandene Sticks und liest die Einstellungen eines Unraid-Servers über SSH ein.
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-windows.zip) (8 MB) | `c5b9467fac17dd023024ed901782febc0bb99c8709e8dabec211c6a6ea011467` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-mac.dmg) (17 MB) | `e5b54b64368d1d41eaa7b916ac957b9b396c68318d964c591834d690612b8dbc` |
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-windows.zip) (8 MB) | `63e92c390a8fc220658aeddc81392b30ee9344ba9074c438fe17c77fae81516f` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-mac.dmg) (17 MB) | `b051455b7b98e9377c26648a23b0c664951cbd88070f728780675d32af8f3808` |
 
 - **Ablauf:** Version laden, Stick wählen, schreiben. Beim Schreiben wird der Stick vollständig gelöscht.
 - **ZFS:** Für Platten und Pools mit ZFS lädst du das ZFS-Paket mit einem eigenen Knopf dazu. OpenZFS steht unter der Lizenz CDDL.
@@ -123,7 +125,7 @@ Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolutio
 
 ## Status
 
-| Bereich | Stand in 0.1.2 |
+| Bereich | Stand in 0.1.3 |
 |---|---|
 | Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
 | Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |

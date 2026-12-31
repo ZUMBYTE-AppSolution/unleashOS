@@ -6,7 +6,9 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **Version 0.1.2 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+> **Version 0.1.3 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+
+**Local Docker images in 0.1.3** – Read the Unraid configuration again with Boot Stick Manager 0.3.2 and select a disk or pool for the archives. This is especially useful for custom images and Docker on ZFS. The TAR files are unencrypted and readable only by root. Back up app data and volumes separately.
 
 ## Boot Stick Manager
 
@@ -14,8 +16,8 @@ The app for macOS and Windows writes unleashOS to a USB stick, manages existing 
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 and 11, 64-bit | [**ZIP, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-windows.zip) (8 MB) | `c5b9467fac17dd023024ed901782febc0bb99c8709e8dabec211c6a6ea011467` |
-| macOS 13 or later, Apple and Intel | [**DMG, 0.3.1**](https://github.com/ZUMBYTE-AppSolution/unleashOS/raw/main/downloads/unleashOS-Bootstick-0.3.1-mac.dmg) (17 MB) | `e5b54b64368d1d41eaa7b916ac957b9b396c68318d964c591834d690612b8dbc` |
+| Windows 10 and 11, 64-bit | [**ZIP, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-windows.zip) (8 MB) | `63e92c390a8fc220658aeddc81392b30ee9344ba9074c438fe17c77fae81516f` |
+| macOS 13 or later, Apple and Intel | [**DMG, 0.3.2**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.2/unleashOS-Bootstick-0.3.2-mac.dmg) (17 MB) | `b051455b7b98e9377c26648a23b0c664951cbd88070f728780675d32af8f3808` |
 
 - **How it works:** download a version, choose a stick, write. Writing erases the whole stick.
 - **ZFS:** for disks and pools with ZFS, download the ZFS package with its own button. OpenZFS is licensed under the CDDL.
@@ -43,7 +45,7 @@ Every service can be disabled. The interface is available in German and English,
 
 ## Status
 
-| Area | State in 0.1.2 |
+| Area | State in 0.1.3 |
 |---|---|
 | Boot from USB, console, GUI, installation, updates with fallback | Included, tested in VMs |
 | Array with no, single and double parity, pools, mover, external disks | Included, tested in VMs |

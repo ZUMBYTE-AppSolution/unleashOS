@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.1.3 Beta · 31. Dezember 2026
+
+- Beim ersten Start prüft und lädt unleashOS die lokal abgelegten Docker-Images anhand ihrer Prüfsummen und Image-IDs. Bei einem fehlenden oder beschädigten Archiv bleibt der betroffene Container aus
+- Umzugspakete im Format 1 bleiben lesbar. Für lokale Image-Archive ist ein neues Paket im Format 2 erforderlich
+
+## Bootstick-Manager 0.3.2 · 31. Dezember 2026
+
+- Beim Stickwechsel lässt sich eine Platte oder ein Pool für Docker-Images auswählen. Die Archive bleiben auf dem Server, auch bei einer Verbindung über SSH
+- Das verschlüsselte Umzugspaket enthält die Zuordnung mit Pfaden, Größen und Prüfsummen. Die TAR-Dateien selbst sind unverschlüsselt und nur für root lesbar
+
 ## 0.1.2 Beta · 30. Dezember 2026
 
 - Platten in USB-Gehäusen werden als Teil von Array und Pools wiedererkannt. unleashOS liest ihre Kennung jetzt wie Unraid von der Platte im Gehäuse
