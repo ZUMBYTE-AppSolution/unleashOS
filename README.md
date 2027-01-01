@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.4" src="https://img.shields.io/badge/Status-Beta%200.1.4-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.5" src="https://img.shields.io/badge/Status-Beta%200.1.5-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,7 +21,17 @@
 </picture>
 
 > [!IMPORTANT]
-> **Version 0.1.4 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.5 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+
+## Cluster und ISO-Installation
+
+[unleashOS 0.1.5 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.5) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-aarch64.iso)
+
+- **Single** läuft eigenständig. Auf einem **Master** öffnest du **System → Cluster → Server hinzufügen** und erstellst für jeden **Slave** eine Einladung. Gib auf dem Slave die Master-Adresse und das Token ein. Der Slave verbindet sich über TCP 7443. Bestätige den angezeigten achtstelligen Code am Master und vergib dann einen Servernamen. Die Weboberfläche des Slaves bleibt verfügbar.
+- In der **Gesamtansicht** siehst du Status und Ressourcen aller Server. Wähle **Verwalten** für einen einzelnen Server oder lege eine VM oder einen Container direkt auf dem Zielserver an. Das Cluster-VPN ist optional. Der Cluster arbeitet mit einem aktiven Master und bietet kein automatisches Failover.
+- Für einen entfernten Server lädst du das passende ISO oben oder über **ISO herunterladen** im Bootstick-Manager. Binde die Datei als virtuelle DVD ein und starte davon. Wähle ein leeres Systemlaufwerk und richte das Netzwerk ein. **Die Bestätigung löscht das gewählte Laufwerk.** Entferne die ISO nach der Installation und wähle nach dem Neustart deine Serverrolle im Browser.
+
+Öffne die Verwaltung in einem geschützten Netz unter `https://<Server-IP>:7444`. Vergleiche den SHA-256-Fingerabdruck des selbst signierten Zertifikats mit der Anzeige auf der Serverkonsole.
 
 ## Umfang
 
@@ -31,7 +41,7 @@
 | **Dateidienste** | SMB, NFS und WebDAV mit gemeinsamen Benutzern und Rechten. SFTP, FTP und rsync sind geplant |
 | **Docker** | Container und Compose verwalten, Vorlagen, Updates mit Rückfall, Docker Hub, GHCR und eigene Registries |
 | **Virtuelle Maschinen** | KVM mit Vorlagen, CPU-Zuordnung, GPU- und USB-Durchreichung, Snapshots und Bildschirm im Browser |
-| **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, WireGuard |
+| **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, UnleashVPN mit WireGuard-Unterstützung |
 | **Firewall** | Zonen, Regeln, Portweiterleitung, Sperrlisten, Angriffserkennung und Live-Protokoll |
 | **Eigene Cloud** | Dateien, Links, Kalender, Kontakte und Fotos direkt auf deinen Freigaben |
 | **unleashDNS** | Eigener Webserver und Reverse Proxy im Aufbau von NGINX: Lastverteilung, TCP/UDP-Streams, Zugriffslisten, Zertifikate und lokales DNS. Liest vorhandene NGINX-Konfigurationen |
@@ -78,7 +88,9 @@ Wer lieber NGINX nutzt, schaltet unleashDNS ab und installiert NGINX als Docker-
 
 ### Konsole oder GUI
 
-Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monitor. Im Netzwerk ist die Weboberfläche in beiden Fällen erreichbar.
+Im grafischen GRUB-Menü wählst du die Startart. Beim Start vom USB-Stick öffnet `g` die grafische Oberfläche und `s` den abgesicherten Modus. Die Bash-Konsole kannst du im Menü wählen. Im Netzwerk ist die Weboberfläche in beiden Fällen erreichbar.
+
+Das neue Startmenü ist auf frisch erstellten Sticks und bei einer Neuinstallation per ISO enthalten. Ein A/B-Update mit einer `.ulu`-Datei lässt den vorhandenen Bootloader unverändert.
 
 | Startauswahl | Konsole |
 |---|---|
@@ -96,13 +108,15 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 Der Stickwechsel ist mit einem nachgestellten Unraid-Server geprüft: Ein Skript oder der Bootstick-Manager erstellt direkt auf Unraid den neuen Stick. Danach Server ausschalten, Stick tauschen, einschalten. Array und Pools, Adressen, Container, VMs, NGINX, WireGuard, Freigaben und Benutzer kommen ohne Kopieren mit, die Daten bleiben auf ihren Platten und der alte Stick unverändert. USB-Platten aus Unassigned Devices behalten Namen und Pfad. Erst wenn du den Testlauf bestätigst, gilt der Wechsel als endgültig. Der Test mit echter Hardware steht noch aus. [So läuft der Umzug](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
+**Webzugriff und VPN** – Der Manager zeigt erkannte NGINX-Ziele und Ports. Ist eine VM oder ein Container nur im LAN erreichbar, prüfe mithilfe der Anleitung im Umzugsassistenten DNS, Portweiterleitung und Reverse Proxy. UnleashVPN übernimmt vorhandene WireGuard-Profile und erstellt QR-Codes, wenn der Geräteschlüssel vorliegt.
+
 **Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.4 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
 
 **VMs mit Snapshots** – Fahre die VMs vor dem Einlesen herunter. Beim Stickwechsel kann die aktive QCOW2-Kette an ihrem Ort bleiben. Die Grundlagen müssen vollständig sein. Ältere Wiederherstellungspunkte verwaltest du weiterhin in Unraid. QEMU 11 unterstützt den Maschinentyp `pc-q35-10.2`.
 
 ## Bootstick-Manager
 
-Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet vorhandene Sticks und liest die Einstellungen eines Unraid-Servers über SSH ein.
+Die App für macOS und Windows lädt Installations-ISOs herunter, schreibt unleashOS auf einen USB-Stick, verwaltet vorhandene Sticks und liest die Einstellungen eines Unraid-Servers über SSH ein.
 
 | System | Download | SHA-256 |
 |---|---|---|
@@ -119,24 +133,25 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 | Medium | Zweck | Status |
 |---|---|---|
 | USB-Image (`.img.gz`) | Dauerhaft vom USB-Stick starten oder von dort installieren | Beta |
-| ISO (`.iso`) | Installation, VM, Fernwartung | Geplant |
+| ISO (`.iso`) | Installation auf einem leeren Systemlaufwerk, auch über eine virtuelle DVD | Beta |
 | Updatepaket (`.ulu`) | Bestehendes System aktualisieren | Beta |
 | ZFS-Paket (`.zfs.sfs`) | Zusatz für Server mit ZFS | Beta |
 
-Updates lädt der Server aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolution/unleashos`, ohne GitHub-Konto und ohne Token. Dieselben Dateien liegen zum Laden von Hand unter [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Jede Datei wird mit ihrer Prüfsumme verglichen. Das neue System landet in einem zweiten Bereich; startet es nicht richtig, kehrt der Server zur vorherigen Version zurück.
+Der Server bezieht freigegebene Updates aus dem öffentlichen Paket `ghcr.io/zumbyte-appsolution/unleashos`, ohne GitHub-Konto und ohne Token. Die Installationsdateien und Updatepakete findest du auch unter [Releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Jede Datei wird mit ihrer Prüfsumme verglichen. Das neue System landet in einem zweiten Bereich. Bei einem fehlgeschlagenen Start kehrt der Server zur vorherigen Version zurück.
 
 ## Status
 
-| Bereich | Stand in 0.1.4 |
+| Bereich | Stand in 0.1.5 |
 |---|---|
 | Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
 | Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |
 | SMB, NFS, Cloud, Sicherungen | Enthalten |
 | Docker, App-Store, virtuelle Maschinen | Enthalten |
-| Netzwerk, Firewall, WireGuard, unleashDNS, Router | Enthalten |
+| Netzwerk, Firewall, UnleashVPN, unleashDNS, Router | Enthalten |
 | Umzug von Unraid über SSH und durch Stickwechsel | Enthalten, mit nachgestelltem Unraid geprüft |
 | API, Smarthome, Plugins, Support | Enthalten |
-| SFTP, FTP, rsync, USV, ISO, Secure Boot | Geplant |
+| ISO-Installation und Cluster mit einem aktiven Master | Beta |
+| SFTP, FTP, rsync, USV, Secure Boot | Geplant |
 
 Termine nennen wir erst, wenn sie belastbar sind.
 

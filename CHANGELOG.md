@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.5 Beta · 1. Januar 2027
+
+- Unter **System → Cluster** siehst du die Ressourcen aller Server oder verwaltest einen einzelnen Server. Du kannst Container und VMs direkt auf einem Slave anlegen. Der Cluster hat einen aktiven Master und kein automatisches Failover
+- Slaves behalten ihre eigene Weboberfläche. Beitritt und Anmeldung bestätigst du mit deinem Masterkonto und dem achtstelligen Code des Slaves. Das Cluster-VPN ist optional
+- Das grafische GRUB-Menü zeigt Version und Startarten. Beim Start vom USB-Stick öffnet `g` die grafische Oberfläche und `s` den abgesicherten Modus. Das A/B-Update lässt den bisherigen Bootloader unverändert
+- Das Installer-ISO für x86_64 und ARM64 richtet unleashOS auf einem leeren Systemlaufwerk ein. Nach dem Neustart wählst du die Serverrolle im Browser
+- UnleashVPN übernimmt bestehende WireGuard-Zugänge. Für Geräte mit passendem privatem Schlüssel kannst du einen QR-Code oder eine Konfigurationsdatei erzeugen
+- Der Umzugsassistent zeigt die erkannten NGINX-Ziele und Ports. Sind VMs oder Container nur im LAN erreichbar, führt die Anleitung durch DNS, Portweiterleitung, Proxy und Zielserver
+
 ## Bootstick-Manager 0.3.4 · 1. Januar 2027
 
 - Beim Erstellen eines Sticks kannst du Single, Master oder Slave vorgeben oder die Wahl bis zum ersten Start offenlassen. Für einen Slave kannst du die Einladung am Master reservieren

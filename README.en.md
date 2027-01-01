@@ -6,7 +6,21 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **Version 0.1.4 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+> **Version 0.1.5 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+
+## Clusters and ISO installation
+
+[unleashOS 0.1.5 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.5) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-aarch64.iso)
+
+- **Single** runs independently. On a **Master**, open **System → Cluster → Add server** and create an invitation for each **Slave**. Enter the master address and token on the slave. The slave connects over TCP 7443. Approve its eight-digit code on the master, then name the server. Each slave keeps its own web interface.
+- **Overview** shows the status and resources of all servers. Select **Manage** to work on a single server or choose a destination when creating a VM or container. The cluster VPN is optional. This release has one active master and no automatic failover.
+- For a remote server, use the matching ISO above or choose **Download ISO** in Boot Stick Manager. Mount the file as a virtual DVD and boot from it. Select a blank system drive and configure networking. **Confirming erases the selected drive.** Eject the ISO and restart, then choose the server role in your browser.
+
+Open the admin interface on a trusted network at `https://<server-IP>:7444`. Compare the SHA-256 fingerprint of the self-signed certificate with the one displayed on the server console.
+
+On newly written USB drives, the graphical GRUB menu lets you press `g` for the local web interface or `s` for safe mode. The menu also ships with fresh ISO installations. An A/B update using a `.ulu` file leaves the existing bootloader unchanged.
+
+**Migrating from Unraid** – Check the NGINX destinations and ports detected by the manager. If a VM or container is only reachable on the LAN, follow the migration guide to check DNS, port forwarding and the reverse proxy. UnleashVPN imports existing WireGuard profiles and provides QR codes when the device key is available.
 
 **Local Docker images since 0.1.3** – Read the Unraid configuration again with Boot Stick Manager 0.3.4 and select a disk or pool for the archives. This is especially useful for custom images and Docker on ZFS. The TAR files are unencrypted and readable only by root. Back up app data and volumes separately.
 
@@ -14,7 +28,7 @@
 
 ## Boot Stick Manager
 
-The app for macOS and Windows writes unleashOS to a USB stick, manages existing sticks and reads the settings of an Unraid server over SSH.
+The app for macOS and Windows downloads installer ISOs, writes unleashOS to a USB stick, manages existing sticks and reads the settings of an Unraid server over SSH.
 
 | System | Download | SHA-256 |
 |---|---|---|
@@ -34,7 +48,7 @@ The app for macOS and Windows writes unleashOS to a USB stick, manages existing 
 | **File services** | SMB, NFS and WebDAV with shared users and permissions. SFTP, FTP and rsync are planned |
 | **Docker** | Containers and Compose, templates, updates with fallback, custom registries |
 | **Virtual machines** | KVM with CPU pinning, GPU and USB passthrough, snapshots, screen in the browser |
-| **Network** | Bonding, bridges, VLANs, macvlan, ipvlan, NAT, WireGuard |
+| **Network** | Bonding, bridges, VLANs, macvlan, ipvlan, NAT, UnleashVPN with WireGuard support |
 | **Firewall** | Zones, rules, port forwarding, blocklists, intrusion detection, live log |
 | **unleashDNS** | Built-in web server and reverse proxy structured like NGINX: load balancing, TCP/UDP streams, access lists, certificates and local DNS. Reads existing NGINX configurations |
 | **Router** | Creates port forwards on FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik, or via UPnP and PCP |
@@ -47,15 +61,16 @@ Every service can be disabled. The interface is available in German and English,
 
 ## Status
 
-| Area | State in 0.1.4 |
+| Area | State in 0.1.5 |
 |---|---|
 | Boot from USB, console, GUI, installation, updates with fallback | Included, tested in VMs |
 | Array with no, single and double parity, pools, mover, external disks | Included, tested in VMs |
 | SMB, NFS, cloud, backups, Docker, app store, virtual machines | Included |
-| Network, firewall, WireGuard, unleashDNS, router | Included |
+| Network, firewall, UnleashVPN, unleashDNS, router | Included |
 | Unraid migration over SSH and by swapping the stick | Included, tested with a simulated Unraid server |
 | API, smart home, plugins, support | Included |
-| SFTP, FTP, rsync, UPS, ISO, Secure Boot | Planned |
+| ISO installation and clusters with one active master | Beta |
+| SFTP, FTP, rsync, UPS, Secure Boot | Planned |
 
 The server downloads updates from the public package `ghcr.io/zumbyte-appsolution/unleashos`, without an account or token. The same files are available under [releases](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases). Every file is compared with its checksum.
 
