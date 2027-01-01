@@ -1,5 +1,11 @@
 # Änderungen
 
+## Bootstick-Manager 0.3.4 · 1. Januar 2027
+
+- Beim Erstellen eines Sticks kannst du Single, Master oder Slave vorgeben oder die Wahl bis zum ersten Start offenlassen. Für einen Slave kannst du die Einladung am Master reservieren
+- Über **ISO herunterladen** speicherst du ein geprüftes Installationsabbild ohne USB-Stick
+- Beim Einlesen von Unraid siehst du die erkannten Proxy-Ports, mögliche Konflikte und die vorhandenen WireGuard-Profile
+
 ## 0.1.4 Beta · 31. Dezember 2026
 
 - VMs mit externen QCOW2-Snapshots behalten die aktive Datei und ihre Grundlagen. Beim Stickwechsel entfällt das Zusammenführen auf Unraid. Vor der Übernahme prüft unleashOS die Kette erneut

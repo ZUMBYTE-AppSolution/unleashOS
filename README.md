@@ -96,7 +96,7 @@ Beim Start wählst du zwischen Bash-Konsole und grafischer Oberfläche am Monito
 
 Der Stickwechsel ist mit einem nachgestellten Unraid-Server geprüft: Ein Skript oder der Bootstick-Manager erstellt direkt auf Unraid den neuen Stick. Danach Server ausschalten, Stick tauschen, einschalten. Array und Pools, Adressen, Container, VMs, NGINX, WireGuard, Freigaben und Benutzer kommen ohne Kopieren mit, die Daten bleiben auf ihren Platten und der alte Stick unverändert. USB-Platten aus Unassigned Devices behalten Namen und Pfad. Erst wenn du den Testlauf bestätigst, gilt der Wechsel als endgültig. Der Test mit echter Hardware steht noch aus. [So läuft der Umzug](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid).
 
-**Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.3 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
+**Lokale Docker-Images ab 0.1.3** – Lies Unraid mit dem Bootstick-Manager 0.3.4 neu ein und wähle eine Platte oder einen Pool für die Archive. Das hilft bei eigenen Images und Docker auf ZFS. Die TAR-Dateien sind unverschlüsselt und nur für root lesbar. Sichere App-Daten und Volumes getrennt.
 
 **VMs mit Snapshots** – Fahre die VMs vor dem Einlesen herunter. Beim Stickwechsel kann die aktive QCOW2-Kette an ihrem Ort bleiben. Die Grundlagen müssen vollständig sein. Ältere Wiederherstellungspunkte verwaltest du weiterhin in Unraid. QEMU 11 unterstützt den Maschinentyp `pc-q35-10.2`.
 
@@ -106,8 +106,8 @@ Die App für macOS und Windows schreibt unleashOS auf einen USB-Stick, verwaltet
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-windows.zip) (8 MB) | `f48295b7e10ff66d93dcb463d79ecbd3c7f61b673ff1aa0fdc72aeb49f6c9b15` |
-| macOS ab 13, Apple und Intel | [**DMG, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-mac.dmg) (17 MB) | `457ac648c87d7fa7f3290c7bfaf6af1beaf83b80769540f2910658d4472dfaec` |
+| Windows 10 und 11, 64 Bit | [**ZIP, 0.3.4**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.4/unleashOS-Bootstick-0.3.4-windows.zip) (8 MB) | `8848fa9ae1a08e78d70c0ad240b2b4aecca4a8b56137c7b3d63ad2d83865195b` |
+| macOS ab 13, Apple und Intel | [**DMG, 0.3.4**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.4/unleashOS-Bootstick-0.3.4-mac.dmg) (17 MB) | `a058ceecba9137b357b4543c2e886e92055339c7c9e56eee81e208703f2eec74` |
 
 - **Ablauf:** Version laden, Stick wählen, schreiben. Beim Schreiben wird der Stick vollständig gelöscht.
 - **ZFS:** Für Platten und Pools mit ZFS lädst du das ZFS-Paket mit einem eigenen Knopf dazu. OpenZFS steht unter der Lizenz CDDL.

@@ -8,7 +8,7 @@
 > [!IMPORTANT]
 > **Version 0.1.4 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
 
-**Local Docker images since 0.1.3** – Read the Unraid configuration again with Boot Stick Manager 0.3.3 and select a disk or pool for the archives. This is especially useful for custom images and Docker on ZFS. The TAR files are unencrypted and readable only by root. Back up app data and volumes separately.
+**Local Docker images since 0.1.3** – Read the Unraid configuration again with Boot Stick Manager 0.3.4 and select a disk or pool for the archives. This is especially useful for custom images and Docker on ZFS. The TAR files are unencrypted and readable only by root. Back up app data and volumes separately.
 
 **VMs with snapshots** – Shut down the VMs before scanning. When swapping sticks, the active QCOW2 chain can stay in place with all its backing files. Existing restore points are still managed on Unraid. QEMU 11 supports `pc-q35-10.2`.
 
@@ -18,8 +18,8 @@ The app for macOS and Windows writes unleashOS to a USB stick, manages existing 
 
 | System | Download | SHA-256 |
 |---|---|---|
-| Windows 10 and 11, 64-bit | [**ZIP, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-windows.zip) (8 MB) | `f48295b7e10ff66d93dcb463d79ecbd3c7f61b673ff1aa0fdc72aeb49f6c9b15` |
-| macOS 13 or later, Apple and Intel | [**DMG, 0.3.3**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.3/unleashOS-Bootstick-0.3.3-mac.dmg) (17 MB) | `457ac648c87d7fa7f3290c7bfaf6af1beaf83b80769540f2910658d4472dfaec` |
+| Windows 10 and 11, 64-bit | [**ZIP, 0.3.4**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.4/unleashOS-Bootstick-0.3.4-windows.zip) (8 MB) | `8848fa9ae1a08e78d70c0ad240b2b4aecca4a8b56137c7b3d63ad2d83865195b` |
+| macOS 13 or later, Apple and Intel | [**DMG, 0.3.4**](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/bootstick-v0.3.4/unleashOS-Bootstick-0.3.4-mac.dmg) (17 MB) | `a058ceecba9137b357b4543c2e886e92055339c7c9e56eee81e208703f2eec74` |
 
 - **How it works:** download a version, choose a stick, write. Writing erases the whole stick.
 - **ZFS:** for disks and pools with ZFS, download the ZFS package with its own button. OpenZFS is licensed under the CDDL.
