@@ -1,5 +1,24 @@
 # Änderungen
 
+## 0.1.7 Beta · 2. Januar 2027
+
+- Im [Cluster](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Cluster) kannst du einzelne gestoppte Container und VMs samt Daten und ausgewählten lokalen DNS-Einträgen umziehen. Die Quelle bleibt erhalten. Kopierte Proxy-Hosts sind zunächst deaktiviert.
+- Ein erreichbarer Slave kann die Masterrolle samt Konten übernehmen. Melde dich anschließend neu an. Passkeys sind an die Domain gebunden. Halte Passwort und gegebenenfalls den TOTP-Code bereit.
+- Bei einer [Neuinstallation](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Installation#ersteinrichtung) kannst du die Rolle und das erste Konto ohne Konsolencode einrichten. Erledige das sofort an der lokalen grafischen Oberfläche oder direkt im vertrauenswürdigen privaten LAN. Externe Anfragen und Proxys sind gesperrt. Die Schutzmaßnahmen für vorhandene Konten, Umzug, Wiederherstellung und Slave-Kopplung bleiben bestehen.
+- Unter [API → Endpunkte](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/API-und-Smarthome) kannst du die vollständigen URLs des ausgewählten Servers sowie Beispiele für curl und PowerShell kopieren. Die Liste zeigt das benötigte Recht je Endpunkt. `GET /api/public/v1` liefert die OpenAPI-Beschreibung. Für Serverdaten brauchst du weiterhin den vollständigen API-Schlüssel im Bearer-Header.
+- Neu ausgestellte, selbst signierte Verwaltungszertifikate können die erkannten privaten LAN-Adressen enthalten. Vorhandene Zertifikate bleiben beim Update erhalten.
+- Die Menüpunkte heißen jetzt [DNS](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/unleashDNS) und [VPN](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/UnleashVPN). Die Prozessübersicht und IKEv2 gibt es seit 0.1.6.
+- [AutoDNS Refresh](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/unleashDNS#autodns-refresh) prüft die öffentliche IP für freigegebene A- oder AAAA-Einträge etwa alle fünf Minuten. Zur Auswahl stehen IONOS, Cloudflare, Hetzner Cloud, deSEC, DuckDNS, kompatible DynDNS2-Dienste und ein eigener HTTPS-Webhook. **IP prüfen** ändert keine DNS-Einträge. [English setup](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/unleashDNS#autodns-refresh-in-english).
+- Unter **DNS → Konfiguration** kannst du natives NGINX mit Formularen oder einer vollständigen `nginx.conf` einschalten. Ohne Umstellung bleibt der integrierte Webserver aktiv. NGINX prüft die Konfiguration mit `nginx -t`. Die installierten Module bestimmen, welche Direktiven verfügbar sind.
+- **Vor dem Wechsel auf 0.1.6 oder älter** die Konfiguration und eingebundene Dateien sichern. Wähle als Webserver wieder **DNS**. Prüfe und übernimm die gespeicherten Formulare. Teste danach die Zugriffslisten. Änderungen im Freitext werden nicht in die Formulare übertragen.
+
+## Bootstick-Manager 0.3.5 · 2. Januar 2027
+
+- Die Desktop-App sucht beim Öffnen nach Manager-Updates. Bei der Versionsnummer kannst du die Prüfung erneut starten. Für den Wechsel von älteren Versionen [installiere 0.3.5 einmal von Hand](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Installation#bootstick-manager-aktualisieren).
+- Der Download beginnt nach deiner Zustimmung. Der Manager prüft Manifest-Signatur, SHA-256 und Programmsignatur und startet nach dem Austausch neu. Während einer laufenden Aufgabe ist das Update gesperrt. Die Serverinstallation bleibt unverändert.
+- Beim [Umzug von Unraid](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/Umzug-von-Unraid) nennen die Hinweise zu NGINX die betroffene Anweisung und, soweit verfügbar, Datei und Zeile im Quellcontainer. Bei nicht übertragbaren Schutzregeln bleiben betroffene Hosts oder Streams ausgeschaltet.
+- Lies Unraid mit der neuen Version erneut ein. Vergleiche Anmeldung, Zugriffslisten und TLS-Prüfung mit dem Original. Die Bezeichnungen **DNS** und **VPN** entsprechen der Weboberfläche.
+
 ## 0.1.6 Beta · 2. Januar 2027
 
 - Die Übersicht zeigt Prozesse des ausgewählten Servers mit Threads und Status. Suche nach Name oder PID und sortiere nach CPU-Anteil, RAM, Name oder PID. Die Gesamtansicht im Cluster zeigt Prozesszahlen und verfügbare Sensoren.
