@@ -6,11 +6,17 @@
 ![Overview of unleashOS](assets/screenshots/overview-en.png)
 
 > [!IMPORTANT]
-> **Version 0.1.5 is a beta.** It has been tested in virtual machines, not on real hardware yet. Back up important data before connecting disks. The images show the interface with demo data.
+> **Version 0.1.6 is a beta.** The release has been tested in virtual machines. Back up important data before connecting disks. The images show the interface with demo data.
+
+## New in 0.1.6
+
+- The **Overview** lists processes on the selected server. Search by name or PID and sort by CPU, RAM, name or PID. Temperatures come from sensors the operating system detects.
+- The [server API](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/API-und-Smarthome) reports per-core usage, swap and process counts. Process names and PIDs require the separate **Processes** read permission.
+- [UnleashVPN](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/UnleashVPN) adds IKEv2 for iPhone, iPad, Mac and Windows. One-time QR codes expire within five minutes and only work on the LAN. Send the profile password separately. Existing WireGuard connections are preserved.
 
 ## Clusters and ISO installation
 
-[unleashOS 0.1.5 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.5) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-aarch64.iso)
+[unleashOS 0.1.6 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.6) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.6/unleashOS-0.1.6-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.6/unleashOS-0.1.6-aarch64.iso)
 
 - **Single** runs independently. On a **Master**, open **System → Cluster → Add server** and create an invitation for each **Slave**. Enter the master address and token on the slave. The slave connects over TCP 7443. Approve its eight-digit code on the master, then name the server. Each slave keeps its own web interface.
 - **Overview** shows the status and resources of all servers. Select **Manage** to work on a single server or choose a destination when creating a VM or container. The cluster VPN is optional. This release has one active master and no automatic failover.
@@ -48,7 +54,7 @@ The app for macOS and Windows downloads installer ISOs, writes unleashOS to a US
 | **File services** | SMB, NFS and WebDAV with shared users and permissions. SFTP, FTP and rsync are planned |
 | **Docker** | Containers and Compose, templates, updates with fallback, custom registries |
 | **Virtual machines** | KVM with CPU pinning, GPU and USB passthrough, snapshots, screen in the browser |
-| **Network** | Bonding, bridges, VLANs, macvlan, ipvlan, NAT, UnleashVPN with WireGuard support |
+| **Network** | Bonding, bridges, VLANs, macvlan, ipvlan, NAT, UnleashVPN with IKEv2 and WireGuard |
 | **Firewall** | Zones, rules, port forwarding, blocklists, intrusion detection, live log |
 | **unleashDNS** | Built-in web server and reverse proxy structured like NGINX: load balancing, TCP/UDP streams, access lists, certificates and local DNS. Reads existing NGINX configurations |
 | **Router** | Creates port forwards on FRITZ!Box, UniFi, OPNsense, OpenWrt, MikroTik, or via UPnP and PCP |
@@ -61,7 +67,7 @@ Every service can be disabled. The interface is available in German and English,
 
 ## Status
 
-| Area | State in 0.1.5 |
+| Area | State in 0.1.6 |
 |---|---|
 | Boot from USB, console, GUI, installation, updates with fallback | Included, tested in VMs |
 | Array with no, single and double parity, pools, mover, external disks | Included, tested in VMs |

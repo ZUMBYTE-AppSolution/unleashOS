@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.6 Beta · 2. Januar 2027
+
+- Die Übersicht zeigt Prozesse des ausgewählten Servers mit Threads und Status. Suche nach Name oder PID und sortiere nach CPU-Anteil, RAM, Name oder PID. Die Gesamtansicht im Cluster zeigt Prozesszahlen und verfügbare Sensoren.
+- Die Server-API und Prometheus melden die Auslastung einzelner Kerne, Swap, Temperaturen und Prozesszahlen. Für `GET /api/public/v1/processes` benötigen API-Schlüssel das eigene Leserecht für Prozesse. Aufrufparameter und Umgebungsvariablen bleiben privat.
+- [UnleashVPN](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/UnleashVPN) unterstützt IKEv2 mit einem eigenen Zertifikat pro Gerät. Apple-Profile und Windows-Pakete lassen sich im Heimnetz per Einmal-QR abrufen. Der Code gilt höchstens fünf Minuten. Das Profilpasswort wird getrennt übermittelt.
+- Bestehende WireGuard-Zugänge bleiben erhalten. Für das System-VPN richtest du je Gerät ein neues Profil ein. Prüfe den Zugang von außerhalb des Heimnetzes, bevor du den alten Tunnel deaktivierst.
+- Belegt ein DNS-Dienst einer VM-Brücke bereits Port 53, kann unleashDNS auf der privaten IPv4-Adresse des Servers lauschen. Explizite Bindungen und Zugriffslisten bleiben unverändert.
+
 ## 0.1.5 Beta · 1. Januar 2027
 
 - Unter **System → Cluster** siehst du die Ressourcen aller Server oder verwaltest einen einzelnen Server. Du kannst Container und VMs direkt auf einem Slave anlegen. Der Cluster hat einen aktiven Master und kein automatisches Failover

@@ -9,7 +9,7 @@
 <a href="https://github.com/ZUMBYTE-AppSolution/unleashOS/issues">Ideen und Fehler</a>
 </p>
 <p align="center">
-<img alt="Status: Beta 0.1.5" src="https://img.shields.io/badge/Status-Beta%200.1.5-7050b5?style=flat-square">
+<img alt="Status: Beta 0.1.6" src="https://img.shields.io/badge/Status-Beta%200.1.6-7050b5?style=flat-square">
 <img alt="Architektur: x86_64" src="https://img.shields.io/badge/Architektur-x86__64-29282e?style=flat-square">
 <img alt="Start vom USB-Stick" src="https://img.shields.io/badge/Start-USB-29282e?style=flat-square">
 <img alt="Updates: ghcr.io ohne Konto" src="https://img.shields.io/badge/Updates-ghcr.io%20ohne%20Konto-29282e?style=flat-square">
@@ -21,11 +21,17 @@
 </picture>
 
 > [!IMPORTANT]
-> **Version 0.1.5 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+> **Version 0.1.6 ist eine Beta.** Sie ist in virtuellen Maschinen geprüft, auf echter Hardware noch nicht. Sichere wichtige Daten, bevor du Platten daran anschließt. Die Bilder zeigen die Oberfläche mit Demodaten.
+
+## Neu in 0.1.6
+
+- Unter **Übersicht** siehst du die Prozesse des ausgewählten Servers. Suche nach Name oder PID und sortiere nach CPU, RAM, Name oder PID. Die Sensorliste zeigt die vom System erkannten Temperaturen.
+- Die [Server-API](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/API-und-Smarthome) meldet die Last pro Kern, Swap und Prozesszahlen. Für Prozessnamen und PIDs brauchst du das eigene Leserecht **Prozesse**.
+- [UnleashVPN](https://github.com/ZUMBYTE-AppSolution/unleashOS/wiki/UnleashVPN) unterstützt IKEv2 für iPhone, iPad, Mac und Windows. Der Einmal-QR im Heimnetz gilt höchstens fünf Minuten. Das Profilpasswort übermittelst du separat. WireGuard-Zugänge bleiben erhalten.
 
 ## Cluster und ISO-Installation
 
-[unleashOS 0.1.5 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.5) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.5/unleashOS-0.1.5-aarch64.iso)
+[unleashOS 0.1.6 Beta](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/tag/v0.1.6) · [ISO x86_64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.6/unleashOS-0.1.6-x86_64.iso) · [ISO ARM64](https://github.com/ZUMBYTE-AppSolution/unleashOS/releases/download/v0.1.6/unleashOS-0.1.6-aarch64.iso)
 
 - **Single** läuft eigenständig. Auf einem **Master** öffnest du **System → Cluster → Server hinzufügen** und erstellst für jeden **Slave** eine Einladung. Gib auf dem Slave die Master-Adresse und das Token ein. Der Slave verbindet sich über TCP 7443. Bestätige den angezeigten achtstelligen Code am Master und vergib dann einen Servernamen. Die Weboberfläche des Slaves bleibt verfügbar.
 - In der **Gesamtansicht** siehst du Status und Ressourcen aller Server. Wähle **Verwalten** für einen einzelnen Server oder lege eine VM oder einen Container direkt auf dem Zielserver an. Das Cluster-VPN ist optional. Der Cluster arbeitet mit einem aktiven Master und bietet kein automatisches Failover.
@@ -41,7 +47,7 @@
 | **Dateidienste** | SMB, NFS und WebDAV mit gemeinsamen Benutzern und Rechten. SFTP, FTP und rsync sind geplant |
 | **Docker** | Container und Compose verwalten, Vorlagen, Updates mit Rückfall, Docker Hub, GHCR und eigene Registries |
 | **Virtuelle Maschinen** | KVM mit Vorlagen, CPU-Zuordnung, GPU- und USB-Durchreichung, Snapshots und Bildschirm im Browser |
-| **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, UnleashVPN mit WireGuard-Unterstützung |
+| **Netzwerk** | Bonding, Bridges, VLANs, macvlan, ipvlan, NAT- und isolierte Netze, UnleashVPN mit IKEv2 und WireGuard |
 | **Firewall** | Zonen, Regeln, Portweiterleitung, Sperrlisten, Angriffserkennung und Live-Protokoll |
 | **Eigene Cloud** | Dateien, Links, Kalender, Kontakte und Fotos direkt auf deinen Freigaben |
 | **unleashDNS** | Eigener Webserver und Reverse Proxy im Aufbau von NGINX: Lastverteilung, TCP/UDP-Streams, Zugriffslisten, Zertifikate und lokales DNS. Liest vorhandene NGINX-Konfigurationen |
@@ -141,7 +147,7 @@ Der Server bezieht freigegebene Updates aus dem öffentlichen Paket `ghcr.io/zum
 
 ## Status
 
-| Bereich | Stand in 0.1.5 |
+| Bereich | Stand in 0.1.6 |
 |---|---|
 | Start vom Stick, Konsole, GUI, Installation, Updates mit Rückfall | Enthalten, in VMs geprüft |
 | Array ohne, mit einfacher und doppelter Parität, Pools, Mover, externe Platten | Enthalten, in VMs geprüft |
